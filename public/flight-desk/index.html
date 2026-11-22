@@ -231,6 +231,58 @@
         border-color: #34d399;
       }
 
+      .reassurance-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem 0.9rem;
+        margin-top: 0.85rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid #e2e8f0;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #334155;
+      }
+
+      .reassurance-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+      }
+
+      .reassurance-badge svg {
+        color: #059669;
+        flex-shrink: 0;
+      }
+
+      .online-fallback {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 14px;
+        padding: 1rem 1.15rem;
+        text-align: center;
+        margin-bottom: 1.75rem;
+      }
+
+      .online-fallback p {
+        font-size: 0.88rem;
+        color: #1e3a8a;
+        margin-bottom: 0.6rem;
+        font-weight: 600;
+      }
+
+      .online-fallback a {
+        display: inline-block;
+        background: #1d4ed8;
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 0.88rem;
+        font-weight: 700;
+        padding: 0.55rem 1.15rem;
+        border-radius: 9999px;
+      }
+
       /* Services Section */
       .main-content {
         max-width: 720px;
@@ -433,8 +485,22 @@
             </svg>
             <span>Call (855) 671-1449</span>
           </a>
-          <p class="cta-subtext">Tap above to connect immediately • No automated maze</p>
+          <p class="cta-subtext">Tap above to connect immediately • Free quote with zero obligation</p>
           <button type="button" id="copyBtn" class="copy-btn">Copy Number: (855) 671-1449</button>
+          <div class="reassurance-row">
+            <span class="reassurance-badge">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              No Credit Card Needed for a Quote
+            </span>
+            <span class="reassurance-badge">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              Official Airline Confirmation (PNR)
+            </span>
+          </div>
         </div>
       </div>
     </section>
@@ -485,17 +551,22 @@
 
       <div class="trust-strip">
         <div class="trust-item">
-          <strong>US Toll-Free</strong>
-          <span>Direct phone desk</span>
+          <strong>Free Quote</strong>
+          <span>No card required</span>
         </div>
         <div class="trust-item">
           <strong>Major Airlines</strong>
           <span>International &amp; US</span>
         </div>
         <div class="trust-item">
-          <strong>Fast Assistance</strong>
-          <span>Live travel agents</span>
+          <strong>Official E-Ticket</strong>
+          <span>Airline PNR issued</span>
         </div>
+      </div>
+
+      <div class="online-fallback">
+        <p>Prefer to compare fares and pay directly on the airline or partner site yourself?</p>
+        <a href="https://myflyora.com/">Search Live Flights Online at MyFlyOra.com &rarr;</a>
       </div>
 
       <footer class="footer">
