@@ -419,6 +419,52 @@ const SearchWidget = () => {
         {/* EXPEDIA UI */}
         {activeTab === 'expedia' && (
           <div className="expedia-ui fade-in">
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center', marginBottom: '1rem' }}>
+              <a
+                href="https://prf.hn/click/camref:1110lNcdP/destination:https://www.expedia.com/Cars"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  padding: '0.75rem 1.35rem',
+                  borderRadius: '12px',
+                  fontWeight: '700',
+                  fontSize: '0.95rem',
+                  background: '#0c73fe',
+                  color: '#ffffff',
+                  textDecoration: 'none',
+                  boxShadow: '0 4px 12px rgba(12, 115, 254, 0.28)'
+                }}
+              >
+                <Car size={18} />
+                <span>Rent a Car on Expedia &rarr;</span>
+              </a>
+              <a
+                href="https://prf.hn/click/camref:1110lNcdP/destination:https://www.expedia.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  padding: '0.75rem 1.35rem',
+                  borderRadius: '12px',
+                  fontWeight: '700',
+                  fontSize: '0.95rem',
+                  background: '#f1f5f9',
+                  color: '#0f172a',
+                  border: '1px solid #cbd5e1',
+                  textDecoration: 'none'
+                }}
+              >
+                <Plane size={18} />
+                <span>Open Expedia (Flights, Hotels &amp; Cars) &rarr;</span>
+              </a>
+            </div>
             <ExpediaWidget />
           </div>
         )}
