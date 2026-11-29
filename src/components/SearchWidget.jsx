@@ -882,7 +882,13 @@ const SearchWidget = () => {
         @media (min-width: 1025px) {
           .main-tabs {
             justify-content: center;
+            flex-wrap: wrap;
             overflow-x: visible;
+          }
+
+          .main-tab {
+            padding: 0.65rem 1rem;
+            font-size: 0.9rem;
           }
         }
 
