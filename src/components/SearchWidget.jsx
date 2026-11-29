@@ -155,7 +155,7 @@ const SearchWidget = () => {
     };
 
     const handleActivateCars = () => {
-      setActiveTab('cars');
+      setActiveTab('expedia');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
@@ -190,14 +190,6 @@ const SearchWidget = () => {
         >
           <Hotel size={20} />
           <span>Hotels</span>
-        </button>
-        <button 
-          className={`main-tab ${activeTab === 'cars' ? 'active' : ''}`}
-          onClick={() => setActiveTab('cars')}
-          type="button"
-        >
-          <Car size={20} />
-          <span>Cars</span>
         </button>
         <button 
           className={`main-tab ${activeTab === 'kiwi' ? 'active' : ''}`}
@@ -405,61 +397,6 @@ const SearchWidget = () => {
               <button type="submit" className="btn btn-primary search-btn">
                 <Search size={20} />
                 <span>Find Hotels</span>
-              </button>
-            </form>
-          </div>
-        )}
-
-        {/* CARS UI */}
-        {activeTab === 'cars' && (
-          <div className="cars-ui fade-in">
-            <form className="search-form" onSubmit={handleCarSearch}>
-              <div className="search-input-group">
-                <div className="destination-wrapper flex-2">
-                  <CityAutocomplete 
-                    label="Pick-up Location" 
-                    placeholder="City or Airport" 
-                    value={carLocation} 
-                    onSelect={setCarLocation} 
-                  />
-                </div>
-                
-                <div className="divider hidden-mobile"></div>
-                
-                <div className="input-wrapper flex-1-5">
-                  <Calendar className="input-icon" size={20} />
-                  <div className="input-content">
-                    <label>Pick-up Date</label>
-                    <input 
-                      type="date" 
-                      value={carPickUpDate}
-                      min={today}
-                      onChange={handleCarPickUpDateChange}
-                      required
-                    />
-                  </div>
-                </div>
-                
-                <div className="divider"></div>
-                
-                <div className="input-wrapper flex-1-5">
-                  <Calendar className="input-icon" size={20} />
-                  <div className="input-content">
-                    <label>Drop-off Date</label>
-                    <input 
-                      type="date" 
-                      value={carDropOffDate}
-                      min={carPickUpDate || today}
-                      onChange={(e) => setCarDropOffDate(e.target.value)}
-                      required
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <button type="submit" className="btn btn-primary search-btn">
-                <Search size={20} />
-                <span>Find Cars</span>
               </button>
             </form>
           </div>
