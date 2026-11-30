@@ -27,9 +27,9 @@ function App() {
         {currentPage === 'home' ? (
           <>
             <Hero />
+            <PopularDestinations />
             <div className="home-with-sidebar container">
               <div className="home-main-col">
-                <PopularDestinations />
                 <PopularRoutesAndFAQ />
               </div>
               <div className="home-right-rail">
@@ -49,7 +49,7 @@ function App() {
           display: flex;
           align-items: flex-start;
           gap: 2rem;
-          max-width: 1360px;
+          max-width: 1400px;
           margin: 0 auto;
           padding-left: 1rem;
           padding-right: 1rem;
@@ -61,11 +61,11 @@ function App() {
         }
 
         .home-right-rail {
-          width: 320px;
+          width: 360px;
           flex-shrink: 0;
           position: sticky;
           top: 95px;
-          padding-top: 3.5rem;
+          padding-top: 5.25rem;
         }
 
         @media (max-width: 1120px) {

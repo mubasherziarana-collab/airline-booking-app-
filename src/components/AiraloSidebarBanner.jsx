@@ -37,7 +37,7 @@ const AiraloSidebarBanner = () => {
           background: #ffffff;
           border: 1px solid #e2e8f0;
           border-radius: 16px;
-          padding: 1.15rem;
+          padding: 1rem;
           box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
           width: 100%;
         }
