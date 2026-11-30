@@ -45,9 +45,9 @@ const Footer = () => {
           <div className="footer-links">
             <h4 className="footer-heading">Legal</h4>
             <ul>
-              <li><a href="#">Terms of Service</a></li>
-              <li><a href="#">Privacy Policy</a></li>
-              <li><a href="#">Cookie Policy</a></li>
+              <li><a href="/terms">Terms of Service</a></li>
+              <li><a href="/privacy">Privacy Policy</a></li>
+              <li><a href="/privacy#cookies">Cookie Policy</a></li>
             </ul>
           </div>
         </div>
