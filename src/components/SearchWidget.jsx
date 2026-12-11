@@ -28,15 +28,7 @@ const SearchWidget = () => {
   const [carLocation, setCarLocation] = useState(null);
   const [carPickUpDate, setCarPickUpDate] = useState('');
   const [carDropOffDate, setCarDropOffDate] = useState('');
-  const [copiedPhone855, setCopiedPhone855] = useState(false);
   const [copiedPhone888, setCopiedPhone888] = useState(false);
-
-  const handleCopyPhone855 = (e) => {
-    e.preventDefault();
-    navigator.clipboard.writeText('1-855-671-1449');
-    setCopiedPhone855(true);
-    setTimeout(() => setCopiedPhone855(false), 2500);
-  };
 
   const handleCopyPhone888 = (e) => {
     e.preventDefault();
@@ -475,36 +467,34 @@ const SearchWidget = () => {
             <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(12, 115, 254, 0.1)', color: '#0c73fe', padding: '0.4rem 1rem', borderRadius: '9999px', fontSize: '0.85rem', fontWeight: '700', marginBottom: '0.75rem' }}>
                 <PhoneCall size={16} />
-                <span>24/7 VERIFIED AIRLINE DESKS</span>
+                <span>24/7 VERIFIED RESERVATION DESK</span>
               </div>
               <h3 style={{ fontSize: '1.75rem', fontWeight: '800', marginBottom: '0.5rem', color: 'var(--text-primary)' }}>
-                Dedicated Flight Assistance Lines
+                Book Flights by Phone With a Live Agent
               </h3>
               <p style={{ color: 'var(--text-secondary)', maxWidth: '580px', margin: '0 auto', fontSize: '1rem', lineHeight: '1.5' }}>
-                Speak directly with certified reservation specialists. Choose your department below for instant assistance with zero added agency fees.
+                Speak directly with live human reservation specialists to compare major airlines, check baggage rules, and book domestic or international flights.
               </p>
             </div>
 
-            {/* Department Grid */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '1.25rem', maxWidth: '850px', margin: '0 auto 1.75rem' }}>
-              
-              {/* Line 1: Changes, Cancellations & Customer Service (844) */}
-              <div style={{ background: '#f8fafc', border: '1.5px solid #10b981', borderRadius: '16px', padding: '1.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'left', position: 'relative', boxShadow: '0 4px 15px rgba(16, 185, 129, 0.08)' }}>
+            {/* Single Focused Reservation Desk Card */}
+            <div style={{ maxWidth: '480px', margin: '0 auto 1.75rem' }}>
+              <div style={{ background: '#f8fafc', border: '1.5px solid #059669', borderRadius: '16px', padding: '1.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'left', position: 'relative', boxShadow: '0 4px 15px rgba(5, 150, 105, 0.1)' }}>
                 <div>
                   <div style={{ display: 'inline-block', background: '#ecfdf5', color: '#047857', border: '1px solid #10b981', padding: '0.25rem 0.65rem', borderRadius: '6px', fontSize: '0.75rem', fontWeight: '800', letterSpacing: '0.5px', marginBottom: '0.85rem' }}>
-                    🟢 LINE 1 • CHANGES & REBOOKING
+                    🟢 24/7 NEW FLIGHT RESERVATIONS
                   </div>
-                  <h4 style={{ fontSize: '1.2rem', fontWeight: '800', color: '#111827', marginBottom: '0.4rem' }}>
-                    Flight Changes & Cancellations
+                  <h4 style={{ fontSize: '1.25rem', fontWeight: '800', color: '#111827', marginBottom: '0.4rem' }}>
+                    New Bookings &amp; Competitive Airline Fares
                   </h4>
-                  <p style={{ color: '#4b5563', fontSize: '0.9rem', lineHeight: '1.45', marginBottom: '1.25rem' }}>
-                    Fast live agent assistance with airline date modifications, schedule changes, refunds, and ticket rebooking.
+                  <p style={{ color: '#4b5563', fontSize: '0.92rem', lineHeight: '1.45', marginBottom: '1.25rem' }}>
+                    Compare live airline seat inventory, international multi-city routes, checked baggage allowances, and instant group rates with a real human agent.
                   </p>
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
                   <a 
-                    href="tel:+18556711449" 
+                    href="tel:+18882175712" 
                     className="btn btn-primary"
                     style={{ 
                       display: 'flex', 
@@ -521,69 +511,7 @@ const SearchWidget = () => {
                       textDecoration: 'none',
                       boxShadow: '0 4px 14px rgba(5, 150, 105, 0.3)'
                     }}
-                    title="Click to call Line 1: 1-855-671-1449"
-                  >
-                    <PhoneCall size={18} className="phone-icon-pulse" />
-                    <span>Call 1-855-671-1449</span>
-                  </a>
-
-                  <button
-                    type="button"
-                    onClick={handleCopyPhone855}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '0.4rem',
-                      padding: '0.55rem',
-                      fontSize: '0.85rem',
-                      fontWeight: '600',
-                      color: copiedPhone855 ? '#059669' : '#6b7280',
-                      backgroundColor: copiedPhone855 ? 'rgba(16, 185, 129, 0.15)' : '#ffffff',
-                      border: '1px solid ' + (copiedPhone855 ? '#10b981' : '#e5e7eb'),
-                      borderRadius: '8px',
-                      cursor: 'pointer'
-                    }}
-                  >
-                    <span>{copiedPhone855 ? '✓ Copied to clipboard!' : '📋 Copy (855) 671-1449'}</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Line 2: New Flight Bookings & Travel Fares (888) */}
-              <div style={{ background: '#f8fafc', border: '1.5px solid #0c73fe', borderRadius: '16px', padding: '1.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'left', position: 'relative', boxShadow: '0 4px 15px rgba(12, 115, 254, 0.08)' }}>
-                <div>
-                  <div style={{ display: 'inline-block', background: '#eff6ff', color: '#1d4ed8', border: '1px solid #3b82f6', padding: '0.25rem 0.65rem', borderRadius: '6px', fontSize: '0.75rem', fontWeight: '800', letterSpacing: '0.5px', marginBottom: '0.85rem' }}>
-                    🔵 LINE 2 • NEW RESERVATIONS
-                  </div>
-                  <h4 style={{ fontSize: '1.2rem', fontWeight: '800', color: '#111827', marginBottom: '0.4rem' }}>
-                    New Bookings & Airline Fares
-                  </h4>
-                  <p style={{ color: '#4b5563', fontSize: '0.9rem', lineHeight: '1.45', marginBottom: '1.25rem' }}>
-                    Compare competitive airline seat inventory, complex international multi-city routes, and instant group rates.
-                  </p>
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-                  <a 
-                    href="tel:+18882175712" 
-                    className="btn btn-primary"
-                    style={{ 
-                      display: 'flex', 
-                      alignItems: 'center', 
-                      justifyContent: 'center', 
-                      gap: '0.5rem', 
-                      padding: '0.85rem 1.25rem', 
-                      fontSize: '1.05rem', 
-                      fontWeight: '700', 
-                      backgroundColor: '#0c73fe', 
-                      borderColor: '#0c73fe', 
-                      borderRadius: '12px', 
-                      color: 'white', 
-                      textDecoration: 'none',
-                      boxShadow: '0 4px 14px rgba(12, 115, 254, 0.3)'
-                    }}
-                    title="Click to call Line 2: 1-888-217-5712"
+                    title="Click to call Reservations Desk: 1-888-217-5712"
                   >
                     <PhoneCall size={18} className="phone-icon-pulse" />
                     <span>Call 1-888-217-5712</span>
@@ -600,9 +528,9 @@ const SearchWidget = () => {
                       padding: '0.55rem',
                       fontSize: '0.85rem',
                       fontWeight: '600',
-                      color: copiedPhone888 ? '#0c73fe' : '#6b7280',
-                      backgroundColor: copiedPhone888 ? 'rgba(12, 115, 254, 0.15)' : '#ffffff',
-                      border: '1px solid ' + (copiedPhone888 ? '#3b82f6' : '#e5e7eb'),
+                      color: copiedPhone888 ? '#059669' : '#6b7280',
+                      backgroundColor: copiedPhone888 ? 'rgba(16, 185, 129, 0.15)' : '#ffffff',
+                      border: '1px solid ' + (copiedPhone888 ? '#10b981' : '#e5e7eb'),
                       borderRadius: '8px',
                       cursor: 'pointer'
                     }}
@@ -611,7 +539,6 @@ const SearchWidget = () => {
                   </button>
                 </div>
               </div>
-
             </div>
 
             {/* Trust & Review Badges */}

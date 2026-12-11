@@ -78,18 +78,14 @@ const faqs = [
     answer: 'MyFlyOra connects directly with leading global airlines, flight aggregators, and travel inventory networks in real time. We scan hundreds of sources simultaneously—including Aviasales, Expedia, and direct carrier deals—allowing you to compare fares transparently without any added markups or booking fees.'
   },
   {
-    question: 'Can I book flights or change tickets over the phone with a live agent?',
+    question: 'Can I book flights over the phone with a live human agent?',
     answer: (
       <>
-        Yes! MyFlyOra provides dedicated 24/7 phone desks. For ticket changes, date modifications, and cancellations, call our dedicated Changes Desk at{' '}
-        <a href="tel:+18556711449" style={{ color: '#059669', fontWeight: '700', textDecoration: 'underline' }}>
-          1-855-671-1449
-        </a>
-        . For new flight reservations and competitive airfares, call our Booking Desk at{' '}
-        <a href="tel:+18882175712" style={{ color: '#0c73fe', fontWeight: '700', textDecoration: 'underline' }}>
+        Yes! MyFlyOra provides a dedicated 24/7 phone reservation desk. For new domestic and international flight bookings, baggage checks, and live competitive airfares, call our Booking Desk toll-free at{' '}
+        <a href="tel:+18882175712" style={{ color: '#059669', fontWeight: '700', textDecoration: 'underline' }}>
           1-888-217-5712
         </a>
-        . Both lines are toll-free and available 24/7.
+        .
       </>
     )
   },
@@ -231,8 +227,8 @@ const PopularRoutesAndFAQ = () => {
           <div className="trust-item">
             <PhoneCall size={28} className="trust-icon" />
             <div>
-              <h4>24/7 Live Desks</h4>
-              <p>Changes: <a href="tel:+18556711449" style={{ color: '#059669', fontWeight: '700' }}>1-855-671-1449</a> • Bookings: <a href="tel:+18882175712" style={{ color: '#0c73fe', fontWeight: '700' }}>1-888-217-5712</a></p>
+              <h4>24/7 Live Booking Desk</h4>
+              <p>Reservations: <a href="tel:+18882175712" style={{ color: '#059669', fontWeight: '700' }}>1-888-217-5712</a></p>
             </div>
           </div>
         </div>

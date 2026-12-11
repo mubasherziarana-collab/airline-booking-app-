@@ -130,7 +130,7 @@ const AIChatAssistant = () => {
       } else if (lower.includes('call') || lower.includes('phone') || lower.includes('agent')) {
         aiResponse = {
           sender: 'ai',
-          text: `Need to book or change a flight with a live specialist? Our 24/7 US flight reservation desk is available toll-free at **1-855-671-1449**!`,
+          text: `Need to book a flight with a live human specialist? Our 24/7 US flight reservation desk is available toll-free at **1-888-217-5712**!`,
           hasPhoneCall: true
         };
       } else {
@@ -239,7 +239,7 @@ const AIChatAssistant = () => {
                   {msg.hasPhoneCall && (
                     <div style={{ marginTop: '0.85rem' }}>
                       <a
-                        href="tel:+18556711449"
+                        href="tel:+18882175712"
                         style={{
                           display: 'inline-flex',
                           alignItems: 'center',
@@ -253,10 +253,10 @@ const AIChatAssistant = () => {
                           textDecoration: 'none',
                           boxShadow: '0 2px 8px rgba(5, 150, 105, 0.3)'
                         }}
-                        title="Click to dial 1-855-671-1449"
+                        title="Click to dial 1-888-217-5712"
                       >
                         <PhoneCall size={16} />
-                        <span>Call 1-855-671-1449</span>
+                        <span>Call 1-888-217-5712</span>
                       </a>
                     </div>
                   )}
