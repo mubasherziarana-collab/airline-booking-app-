@@ -46,7 +46,7 @@ const Header = () => {
           <a href="tel:+18882175712" className="call-agent-btn">
             <PhoneCall size={18} className="phone-icon-pulse" />
             <div className="call-agent-text">
-              <span className="call-label">★ 4.8 Trustpilot • 24/7 Booking</span>
+              <span className="call-label">Live Human Agents • 24/7 Booking</span>
               <span className="call-number">1-888-217-5712</span>
             </div>
           </a>

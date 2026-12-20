@@ -7,7 +7,6 @@ import AIChatAssistant from './components/AIChatAssistant';
 import Footer from './components/Footer';
 import AboutUs from './components/AboutUs';
 import AiraloSidebarBanner from './components/AiraloSidebarBanner';
-import TravelInsuranceBanner from './components/TravelInsuranceBanner';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
@@ -28,7 +27,6 @@ function App() {
         {currentPage === 'home' ? (
           <>
             <Hero />
-            <TravelInsuranceBanner />
             <PopularDestinations />
             <div className="home-with-sidebar container">
               <div className="home-main-col">

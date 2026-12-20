@@ -541,17 +541,13 @@ const SearchWidget = () => {
               </div>
             </div>
 
-            {/* Trust & Review Badges */}
+            {/* Factual Service Reassurance Badges */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.75rem', marginTop: '1.25rem', flexWrap: 'wrap' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', background: 'rgba(0, 182, 122, 0.1)', border: '1px solid #00b67a', padding: '0.35rem 0.85rem', borderRadius: '9999px', fontSize: '0.8rem', fontWeight: '600', color: '#00b67a' }}>
-                <span>★ Trustpilot</span>
-                <span style={{ color: '#fff', background: '#00b67a', padding: '1px 6px', borderRadius: '4px', fontSize: '0.75rem' }}>4.8 / 5</span>
-                <span style={{ color: 'var(--text-secondary)' }}>• Verified Partner</span>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', background: 'rgba(5, 150, 105, 0.08)', border: '1px solid #10b981', padding: '0.35rem 0.85rem', borderRadius: '9999px', fontSize: '0.8rem', fontWeight: '600', color: '#047857' }}>
+                <span>✓ Live Human Travel Specialists</span>
               </div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', background: 'rgba(66, 133, 244, 0.1)', border: '1px solid #4285f4', padding: '0.35rem 0.85rem', borderRadius: '9999px', fontSize: '0.8rem', fontWeight: '600', color: '#4285f4' }}>
-                <span>Google Reviews</span>
-                <span style={{ color: '#fff', background: '#4285f4', padding: '1px 6px', borderRadius: '4px', fontSize: '0.75rem' }}>4.9 ★</span>
-                <span style={{ color: 'var(--text-secondary)' }}>• 100% Secure Desks</span>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', background: 'rgba(12, 115, 254, 0.08)', border: '1px solid #3b82f6', padding: '0.35rem 0.85rem', borderRadius: '9999px', fontSize: '0.8rem', fontWeight: '600', color: '#1d4ed8' }}>
+                <span>✓ Official Airline Confirmation (PNR)</span>
               </div>
             </div>
 
