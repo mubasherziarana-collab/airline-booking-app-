@@ -36,7 +36,7 @@ const Footer = () => {
             <ul>
               <li><a href="tel:+18882175712" style={{ fontWeight: '600', color: '#059669' }}>Bookings: (888) 217-5712</a></li>
               <li><a href="#about" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('navigate', { detail: 'about' })); }}>About Us</a></li>
-              <li><a href="mailto:mubasherziarana@gmail.com">Contact Us</a></li>
+              <li><a href="mailto:admin@myflyora.com">Contact Us</a></li>
             </ul>
           </div>
           
