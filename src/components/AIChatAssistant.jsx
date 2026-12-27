@@ -92,61 +92,104 @@ const AIChatAssistant = () => {
     }
   }, [messages, isOpen]);
 
-  const handleSend = (textToSend) => {
+  const handleSend = async (textToSend, isPresetCity = false) => {
     const query = textToSend || inputValue;
     if (!query.trim()) return;
 
     // Add user message
     const userMsg = { sender: 'user', text: query };
-    setMessages((prev) => [...prev, userMsg]);
+    const updatedHistory = [...messages, userMsg];
+    setMessages(updatedHistory);
     if (!textToSend) setInputValue('');
     setIsTyping(true);
 
-    // Simulate AI reasoning
-    setTimeout(() => {
-      const lower = query.toLowerCase();
-      let matchedKey = null;
+    const lower = query.toLowerCase();
 
+    // Instant rich curated card ONLY when clicking a preset city chip
+    if (isPresetCity) {
       for (const key of Object.keys(destinationGuides)) {
         if (lower.includes(key)) {
-          matchedKey = key;
-          break;
+          const guide = destinationGuides[key];
+          setTimeout(() => {
+            setMessages((prev) => [
+              ...prev,
+              {
+                sender: 'ai',
+                text: `Here is your quick curated guide for ${guide.title} (${guide.tagline})! ✨`,
+                guide
+              }
+            ]);
+            setIsTyping(false);
+          }, 400);
+          return;
         }
       }
+    }
 
-      let aiResponse;
-      if (matchedKey) {
-        const guide = destinationGuides[matchedKey];
-        aiResponse = {
-          sender: 'ai',
-          text: `Here is your quick curated guide for **${guide.title}** (${guide.tagline})! ✨`,
-          guide: guide
-        };
-      } else if (lower.includes('cheap') || lower.includes('flight') || lower.includes('deal')) {
-        aiResponse = {
-          sender: 'ai',
-          text: `To discover the lowest rates, check our **🔥 Low Fare Calendar** tab on MyFlyOra! You can also compare hundreds of airlines on our **Flights** tab with zero added booking fees.`
-        };
-      } else if (lower.includes('call') || lower.includes('phone') || lower.includes('agent')) {
-        aiResponse = {
-          sender: 'ai',
-          text: `Need to book a flight with a live human specialist? Our 24/7 US flight reservation desk is available toll-free at **1-888-217-5712**!`,
-          hasPhoneCall: true
-        };
-      } else {
-        aiResponse = {
-          sender: 'ai',
-          text: `That sounds like an amazing trip! To find the best activities and hidden gems for "${query}", I recommend exploring local food markets, historic old towns, and booking activities early. You can check live flights and hotel deals for this destination right now on MyFlyOra.com!`
-        };
+    // Call real Gemini 2.5 Flash serverless endpoint (/api/chat)
+    try {
+      const resp = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: query,
+          history: messages.slice(-6).map((m) => ({ sender: m.sender, text: m.text }))
+        })
+      });
+
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data?.reply) {
+          setMessages((prev) => [
+            ...prev,
+            {
+              sender: 'ai',
+              text: data.reply,
+              hasPhoneCall: Boolean(data.showCallButton)
+            }
+          ]);
+          setIsTyping(false);
+          return;
+        }
       }
+    } catch (err) {
+      console.error('AI chat error:', err);
+    }
 
-      setMessages((prev) => [...prev, aiResponse]);
-      setIsTyping(false);
-    }, 800);
+    // Smart fallback if API key is not configured yet or network error
+    let aiResponse;
+    if (lower.includes('visa') || lower.includes('transit') || lower.includes('passport') || lower.includes('layover')) {
+      aiResponse = {
+        sender: 'ai',
+        text: `Visa and airport transit rules depend on your passport nationality, layover duration, and airline ticket type. Always check official embassy or airline requirements before flying — or speak with a live human specialist at 1-888-217-5712 for booking and route guidance.`,
+        hasPhoneCall: true
+      };
+    } else if (lower.includes('bag') || lower.includes('luggage') || lower.includes('kg')) {
+      aiResponse = {
+        sender: 'ai',
+        text: `Checked baggage allowances (such as 1x23kg vs. 2x23kg) depend on your airline and fare class. Compare options on MyFlyOra.com or call our live US booking desk at 1-888-217-5712 to verify baggage rules before you pay.`,
+        hasPhoneCall: true
+      };
+    } else if (lower.includes('call') || lower.includes('phone') || lower.includes('agent')) {
+      aiResponse = {
+        sender: 'ai',
+        text: `Need to book a flight with a live human specialist? Our 24/7 US flight reservation desk is available toll-free at 1-888-217-5712!`,
+        hasPhoneCall: true
+      };
+    } else {
+      aiResponse = {
+        sender: 'ai',
+        text: `You can compare live flights, hotels, and car rentals for your trip right here on MyFlyOra.com — or message our 24/7 WhatsApp Flight Assistant at +1 762-395-7995 (English & Urdu), or call our live US booking desk at 1-888-217-5712.`,
+        hasPhoneCall: true
+      };
+    }
+
+    setMessages((prev) => [...prev, aiResponse]);
+    setIsTyping(false);
   };
 
   const handleQuickPrompt = (city) => {
-    handleSend(`What are the top things to do in ${city}?`);
+    handleSend(`What are the top things to do in ${city}?`, true);
   };
 
   const handleBookFlight = (destCode, cityName) => {
