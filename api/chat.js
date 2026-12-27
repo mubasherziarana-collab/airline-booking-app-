@@ -35,18 +35,30 @@ Guidelines:
       const recent = history.slice(-6);
       for (const item of recent) {
         if (item && typeof item.text === 'string' && item.text.trim()) {
-          contents.push({
-            role: item.sender === 'user' ? 'user' : 'model',
-            parts: [{ text: item.text.trim() }]
-          });
+          const role = item.sender === 'user' ? 'user' : 'model';
+          // Gemini requires the first turn to be 'user'
+          if (contents.length === 0 && role !== 'user') continue;
+          // Ensure alternating user/model roles
+          if (contents.length > 0 && contents[contents.length - 1].role === role) {
+            contents[contents.length - 1].parts[0].text += '\n' + item.text.trim();
+          } else {
+            contents.push({
+              role,
+              parts: [{ text: item.text.trim() }]
+            });
+          }
         }
       }
     }
 
-    contents.push({
-      role: 'user',
-      parts: [{ text: userMessage }]
-    });
+    if (contents.length > 0 && contents[contents.length - 1].role === 'user') {
+      contents[contents.length - 1].parts[0].text += '\n' + userMessage;
+    } else {
+      contents.push({
+        role: 'user',
+        parts: [{ text: userMessage }]
+      });
+    }
 
     const geminiResp = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
