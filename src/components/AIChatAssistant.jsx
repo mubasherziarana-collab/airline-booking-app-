@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Sparkles, Send, X, MessageSquare, Compass, MapPin, Plane, ArrowRight } from 'lucide-react';
+import { Sparkles, Send, X, MessageSquare, Compass, MapPin, Plane, ArrowRight, PhoneCall } from 'lucide-react';
 
 const destinationGuides = {
   paris: {
